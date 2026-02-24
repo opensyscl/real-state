@@ -1,0 +1,76 @@
+version: "3.8"
+
+x-base: &base
+    build:
+        context: .
+        dockerfile: Dockerfile
+    volumes:
+        - "./storage:/var/www/html/storage"
+
+x-web-base: &web-base
+    <<: *base
+    networks:
+        - web_network
+
+x-worker-base: &worker-base
+    <<: *base
+    networks:
+        - worker_network
+    stop_signal: SIGTERM
+    healthcheck:
+        test: ["CMD", "healthcheck-queue"]
+        interval: 30s
+        timeout: 10s
+        retries: 3
+
+services:
+    app:
+        <<: *web-base
+
+    task:
+        <<: *worker-base
+        command: ["php", "/var/www/html/artisan", "schedule:work"]
+        healthcheck:
+            test: ["CMD", "healthcheck-schedule"]
+            start_period: 10s
+
+    queue:
+        <<: *worker-base
+        command: ["php", "/var/www/html/artisan", "queue:work", "--sleep=3", "--tries=3", "--max-time=3600"]
+        environment:
+            PHP_FPM_POOL_NAME: app_queue
+
+    financial_transactions_queue:
+        <<: *worker-base
+        command:
+            - php
+            - /var/www/html/artisan
+            - queue:work
+            - --queue=financial
+            - --tries=3
+            - --max-time=3600
+            - --backoff=60
+        environment:
+            PHP_FPM_POOL_NAME: financial_transactions_queue
+
+    ssr:
+        <<: *web-base
+        command: ["php", "/var/www/html/artisan", "inertia:start-ssr"]
+        ports:
+            - "13714:13714"
+        environment:
+            PHP_FPM_POOL_NAME: app_ssr
+
+    horizon:
+        <<: *web-base
+        command: ["php", "/var/www/html/artisan", "horizon"]
+        ports:
+            - "8000:8000"
+        environment:
+            PHP_FPM_POOL_NAME: app_horizon
+
+networks:
+    web_network:
+        driver: bridge
+    worker_network:
+        driver: bridge

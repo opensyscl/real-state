@@ -1,0 +1,40 @@
+{
+    "[jsonc]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "[php]": {
+        "editor.defaultFormatter": "open-southeners.laravel-pint"
+    },
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "always",
+        "source.removeUnusedImports": "always"
+    },
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "eslint.enable": true,
+    "eslint.useFlatConfig": true,
+    "intelliphp.inlineSuggestionsEnabled": false,
+    "javascript.preferences.importModuleSpecifierEnding": "js",
+    "php.format.codeStyle": "Laravel",
+    "prettier.printWidth": 120,
+    "tailwindCSS.classAttributes": [
+        "class",
+        "className",
+        "buttonClassName",
+        "wrapperClassName"
+    ],
+    "tailwindCSS.experimental.configFile": "./resources/css/tailwind.css",
+    "tailwindCSS.includeLanguages": {
+        "typescript": "javascript",
+        "typescriptreact": "javascript"
+    },
+    "typescript.preferences.autoImportFileExcludePatterns": [
+        "@radix-ui/**",
+        "@unpic/react/**",
+        "node:stream/consumers",
+        "node:test",
+        "node:console",
+        "radix-ui"
+    ],
+    "typescript.preferences.importModuleSpecifierEnding": "js",
+}
