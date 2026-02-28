@@ -23,7 +23,7 @@ final class AccountCacheService
 
         $result = Cache::remember($cacheKey, $this->getCacheTTL(), fn () => Account::where('public_id', $accountId)
             ->where('workspace_id', $workspaceId)
-            ->with(['accountable', 'bankConnection', 'transactions' => function ($query) {
+            ->with(['accountable', 'transactions' => function ($query) {
                 $query->latest()->limit(5);
             }])
             ->first());
@@ -88,7 +88,7 @@ final class AccountCacheService
 
             return Account::where('workspace_id', $workspaceId)
                 ->where('accountable_type', $modelClass)
-                ->with(['accountable', 'bankConnection'])
+                ->with(['accountable'])
                 ->orderBy('name')
                 ->get();
         });

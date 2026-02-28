@@ -5,7 +5,6 @@ import { resolveCurrencyFormat } from "@sumup/intl";
 import { type NumberFormat } from "@sumup/intl/dist/es/types/index";
 import { useQuery } from "@tanstack/react-query";
 import Decimal from "decimal.js";
-import { CurrencyInput } from "headless-currency-input";
 import * as React from "react";
 import { type NumberFormatValues } from "react-number-format";
 import { toast } from "sonner";
@@ -183,12 +182,10 @@ export function CreateAccountDrawer() {
                             <Divider.Root $type="solid-text">{t("accounts.create.balance")}</Divider.Root>
 
                             <div className="space-y-3 p-5">
-                                <CurrencyInput
-                                    currency={currencyFormat?.currency || "USD"}
-                                    customInput={TextField}
+                                <TextField
                                     error={fields.initial_balance.errors}
                                     label={t("accounts.form.initial_balance.label")}
-                                    leadingNode={
+                                    inlineLeadingNode={
                                         <SelectCurrencies
                                             name={fields.currency_code.name}
                                             onOpenChange={(open) => {
@@ -201,10 +198,9 @@ export function CreateAccountDrawer() {
                                         />
                                     }
                                     name="initial_balance_currency_input"
-                                    onValueChange={(values) => initialBalanceControl.change(handleMoneyChange(values))}
+                                    onChange={(e) => initialBalanceControl.change(e.target.value)}
                                     placeholder={t("accounts.form.initial_balance.placeholder")}
                                     value={initialBalanceControl.value}
-                                    withCurrencySymbol={false}
                                 />
 
                                 {(fields.type.value === "credit_card" || fields.type.value === "loan") && (
@@ -312,31 +308,25 @@ function CreditCardFields({ fields, currencyFormat, handleMoneyChange }: CreditC
 
     return (
         <>
-            <CurrencyInput
-                currency={currencyFormat?.currency || "USD"}
-                customInput={TextField}
+            <TextField
                 error={fields.available_balance.errors}
                 inlineLeadingNode={<Input.InlineAffix>{currencyFormat?.currencySymbol}</Input.InlineAffix>}
                 label={t("accounts.form.available_balance.label")}
                 name="available_balance_currency_input"
-                onValueChange={(values) => availableBalanceControl.change(handleMoneyChange(values))}
+                onChange={(e) => availableBalanceControl.change(e.target.value)}
                 placeholder={t("accounts.form.available_balance.placeholder")}
                 value={availableBalanceControl.value}
-                withCurrencySymbol={false}
             />
 
             <div className="grid grid-cols-2 gap-3">
-                <CurrencyInput
-                    currency={currencyFormat?.currency || "USD"}
-                    customInput={TextField}
+                <TextField
                     error={fields.minimum_payment.errors}
                     inlineLeadingNode={<Input.InlineAffix>{currencyFormat?.currencySymbol}</Input.InlineAffix>}
                     label={t("accounts.form.minimum_payment.label")}
                     name="minimum_payment_currency_input"
-                    onValueChange={(values) => minimumPaymentControl.change(handleMoneyChange(values))}
+                    onChange={(e) => minimumPaymentControl.change(e.target.value)}
                     placeholder={t("accounts.form.minimum_payment.placeholder")}
                     value={minimumPaymentControl.value}
-                    withCurrencySymbol={false}
                 />
 
                 <TextField
@@ -363,17 +353,14 @@ function CreditCardFields({ fields, currencyFormat, handleMoneyChange }: CreditC
                     value={expiresAtControl.value}
                 />
 
-                <CurrencyInput
-                    currency={currencyFormat?.currency || "USD"}
-                    customInput={TextField}
+                <TextField
                     error={fields.annual_fee.errors}
                     inlineLeadingNode={<Input.InlineAffix>{currencyFormat?.currencySymbol}</Input.InlineAffix>}
                     label={t("accounts.form.annual_fee.label")}
                     name="annual_fee_currency_input"
-                    onValueChange={(values) => annualFeeControl.change(handleMoneyChange(values))}
+                    onChange={(e) => annualFeeControl.change(e.target.value)}
                     placeholder={t("accounts.form.annual_fee.placeholder")}
                     value={annualFeeControl.value}
-                    withCurrencySymbol={false}
                 />
             </div>
         </>

@@ -53,7 +53,6 @@
         <link href="/favicons/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
         <link href="/favicons/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png" />
         <link href="/favicons/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png" />
-        <link href="/site.webmanifest" rel="manifest" />
         <link color="#ff2d20" href="/favicons/safari-pinned-tab.svg" rel="mask-icon" />
         <link class="js-site-favicon" href="/img/favicon-light.png" rel="alternate icon" type="image/png" />
         <link class="js-site-favicon" href="/img/favicon-light.svg" rel="icon" type="image/svg+xml" />
@@ -99,18 +98,6 @@
                 TELLER_APP_ID: '{{ config('services.teller.app_id') }}',
                 TELLER_ENVIRONMENT: '{{ config('services.teller.environment') }}',
             };
-        </script>
-        <script
-            defer
-            data-domain="expensetrackr.app"
-            src="https://athena.danestves.com/js/script.file-downloads.hash.outbound-links.pageview-props.tagged-events.js"
-        ></script>
-        <script>
-            window.plausible =
-                window.plausible ||
-                function () {
-                    (window.plausible.q = window.plausible.q || []).push(arguments);
-                };
         </script>
     </body>
 </html>

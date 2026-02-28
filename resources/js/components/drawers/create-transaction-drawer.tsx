@@ -1,6 +1,5 @@
 import { useForm } from "@inertiajs/react";
 import { useQueries } from "@tanstack/react-query";
-import { CurrencyInput } from "headless-currency-input";
 import * as React from "react";
 import BankIcon from "virtual:icons/hugeicons/bank";
 import GeometricShapes01Icon from "virtual:icons/hugeicons/geometric-shapes-01";
@@ -220,12 +219,10 @@ export function CreateTransactionDrawer() {
                                     value={form.data.name}
                                 />
 
-                                <CurrencyInput
-                                    currency={form.data.currency}
-                                    customInput={TextField}
+                                <TextField
                                     error={form.errors.amount}
                                     label="Amount"
-                                    leadingNode={
+                                    inlineLeadingNode={
                                         <CurrencySelect
                                             currencies={currencies ?? []}
                                             onValueChange={(value) => form.setData("currency", value)}
@@ -233,15 +230,14 @@ export function CreateTransactionDrawer() {
                                         />
                                     }
                                     name="amount"
-                                    onValueChange={(values) =>
+                                    onChange={(e) =>
                                         form.setData(
                                             "amount",
-                                            decimalFormatter(values.value, language, form.data.currency),
+                                            decimalFormatter(e.target.value, language, form.data.currency),
                                         )
                                     }
                                     placeholder="e.g. 1.00"
                                     value={form.data.amount}
-                                    withCurrencySymbol={false}
                                 />
 
                                 <SelectField

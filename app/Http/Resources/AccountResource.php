@@ -36,7 +36,6 @@ final class AccountResource extends JsonResource
             'externalId' => $this->external_id,
             'createdAt' => $this->created_at,
             'updatedAt' => $this->updated_at,
-            'connection' => new BankConnectionResource($this->whenLoaded('bankConnection')),
             'accountable' => $this->whenLoaded('accountable', fn () => $this->accountable?->toArray()),
             'transactions' => TransactionResource::collection($this->whenLoaded('transactions')),
             'permissions' => $this->when($request->user(), fn () => [
